@@ -1,0 +1,107 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Environment variables (NEVER commit .env with real secrets)
+.env
+.env.local
+.env.*.local
+
+# Secrets and certificates (CRITICAL - DO NOT COMMIT)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cert
+*.p8
+*.der
+edi-keystore.jks
+edi-truststore.jks
+
+# Database (dev only)
+edi_dev.db
+*.db
+*.sqlite3
+
+# Java / Maven
+target/
+.classpath
+.project
+.settings/
+*.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+.m2/
+.factorypath
+
+# Gradle
+.gradle
+build/
+gradle/
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.override.yml
+
+# Logs (keep structure, exclude content)
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Node (if ever)
+node_modules/
+package-lock.json
