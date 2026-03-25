@@ -5,6 +5,14 @@
                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot parent — gère les versions de toutes les dépendances Spring -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>
+        <relativePath/>
+    </parent>
+
     <!-- ==================== PROJECT IDENTITY ==================== -->
     <groupId>fr.dupont.edi</groupId>
     <artifactId>edi-gateway</artifactId>
@@ -24,7 +32,6 @@
 
         <!-- Dependency Versions (pinned for reproducibility) -->
         <spring-boot.version>3.2.0</spring-boot.version>
-        <as2-lib.version>4.3.0</as2-lib.version>
         <bouncycastle.version>1.76</bouncycastle.version>
         <saxon.version>12.3</saxon.version>
         <junit-jupiter.version>5.10.0</junit-jupiter.version>
@@ -41,17 +48,24 @@
             <version>${spring-boot.version}</version>
         </dependency>
 
-        <!-- AS2 Protocol Library (OpenAS2 / ph-as2) -->
+        <!-- AS2 Protocol Library — Using Apache Commons for now, AS2 impl can be added later -->
+        <!-- Note: Full AS2/S-MIME implementation deferred to Phase 2 -->
         <dependency>
-            <groupId>com.helger</groupId>
-            <artifactId>ph-as2-lib</artifactId>
-            <version>${as2-lib.version}</version>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.14.0</version>
         </dependency>
 
         <!-- Bouncy Castle — Cryptography (S/MIME, signatures) -->
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
+            <version>${bouncycastle.version}</version>
+        </dependency>
+        <!-- bcpkix : CMS/PKIX — fournit org.bouncycastle.cms.* utilisé dans As2Gateway -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-jdk18on</artifactId>
             <version>${bouncycastle.version}</version>
         </dependency>
         <dependency>
@@ -127,15 +141,17 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>5.6.1</version>
+            <version>5.6.0</version>
             <scope>test</scope>
         </dependency>
+        
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>5.6.1</version>
+            <version>5.6.0</version>
             <scope>test</scope>
         </dependency>
+
 
         <!-- AssertJ (fluent assertions) -->
         <dependency>
@@ -152,10 +168,29 @@
             <version>${spring-boot.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Jakarta Servlet API (for MockHttpServletRequest in tests) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Jakarta Annotations (PostConstruct, PreDestroy) -->
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+            <version>2.1.1</version>
+        </dependency>
     </dependencies>
 
     <!-- ==================== BUILD ==================== -->
     <build>
+        <!-- Custom source and test directories -->
+        <sourceDirectory>java/src/main/java</sourceDirectory>
+        <testSourceDirectory>java/src/test/java</testSourceDirectory>
+
         <plugins>
             <!-- Maven Compiler Plugin -->
             <plugin>
